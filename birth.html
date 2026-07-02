@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Favourite Person ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            overflow: hidden;
+            background: #000;
+        }
+
+        .page {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 30px;
+            position: relative;
+            color: white;
+        }
+
+        .page1 {
+            background: linear-gradient(135deg, #ff6a88, #ff99ac);
+        }
+
+        .page2 {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .page3 {
+            background: linear-gradient(135deg, #ff758c, #ff7eb3, #ffc371);
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 800px;
+            box-shadow: 0 0 30px rgba(255, 255, 255, .2);
+            animation: fade 2s;
+        }
+
+        h1 {
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 22px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 20px;
+            border: none;
+            border-radius: 40px;
+            background: white;
+            color: #ff2d75;
+            cursor: pointer;
+            transition: .4s;
+            font-weight: bold;
+        }
+
+        button:hover {
+            transform: scale(1.08);
+            background: #ffe6ee;
+        }
+
+        .heart {
+            position: absolute;
+            color: white;
+            animation: float 8s linear infinite;
+            opacity: .8;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(110vh);
+                opacity: 0;
+            }
+
+            100% {
+                transform: translateY(-120vh);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fade {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="page page1" id="page1">
+
+        <div class="card">
+
+            <h1>❤️ Hi Abithaa ❤️</h1>
+
+            <p>
+
+                There are many wonderful people in this world...
+
+                But somehow, you became my favourite person.
+
+                Every conversation with you makes my day better.
+
+                Every smile of yours is enough to brighten my world.
+
+                Today, I just wanted to tell you how special you are.
+
+            </p>
+
+            <button onclick="nextPage('page2')">
+                Continue ❤️
+            </button>
+
+        </div>
+
+    </section>
+
+    <section class="page page2" id="page2">
+
+        <div class="card">
+
+            <h1>🌹 Dear Abithaa 🌹</h1>
+
+            <p>
+
+                Your kindness, your smile, and your caring nature
+                are the reasons you hold a very special place in my heart.
+
+                You inspire me without even trying.
+
+                Thank you for being the amazing person you are.
+
+                No matter what happens,
+                I'll always wish the very best for you.
+
+                Seeing you happy makes me happy too.
+
+                ❤️
+
+            </p>
+
+            <button onclick="nextPage('page3')">
+                One Last Message ❤️
+            </button>
+
+        </div>
+
+    </section>
+
+    <section class="page page3" id="page3">
+
+        <div class="card">
+
+            <h1>💖 My Favourite Person 💖</h1>
+
+            <p>
+
+                Abithaa,
+
+                I may not always find the perfect words,
+
+                but I hope you always remember one thing...
+
+                You are someone I genuinely admire,
+                respect,
+                and deeply care about.
+
+                You make life brighter just by being yourself.
+
+                Never stop smiling,
+                never stop believing in yourself,
+                because you are truly wonderful.
+
+                Thank you for being my favourite person.
+
+                ❤️ Stay Happy Forever ❤️
+
+            </p>
+
+            <h2>With Lots of Care 🌹</h2>
+
+        </div>
+
+    </section>
+
+    <script>
+
+        function nextPage(id) {
+            document.getElementById(id).scrollIntoView({
+                behavior: "smooth"
+            });
+        }
+
+        for (let i = 0; i < 80; i++) {
+
+            let heart = document.createElement("div");
+
+            heart.className = "heart";
+
+            heart.innerHTML = ["❤️", "💖", "💕", "🌸"][Math.floor(Math.random() * 4)];
+
+            heart.style.left = Math.random() * 100 + "%";
+
+            heart.style.fontSize = (Math.random() * 25 + 15) + "px";
+
+            heart.style.animationDuration = (Math.random() * 6 + 4) + "s";
+
+            document.body.appendChild(heart);
+
+        }
+
+    </script>
+
+</body>
+
+</html>
